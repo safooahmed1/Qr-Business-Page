@@ -3,7 +3,7 @@
 ## 1. Current Status
 | Scope ID | Type | Status | Branch | Completed/Total | Last Evidence | Blockers |
 |---|---|---|---|---:|---|---|
-| F-001 | feature | in-progress | `feature/F-001-template-foundation` | 3/6 | TF-003 base Modern Premium styles + CSS vars; serve HTTP 200 | None |
+| F-001 | feature | in-progress | `feature/F-001-template-foundation` | 4/6 | TF-004 responsive checks (360/390/768/1440 screenshots) passed | None |
 | F-002 | feature | planned | `feature/F-002-dynamic-content-rendering` | 0/6 | None | Depends on F-001 |
 | F-003 | feature | planned | `feature/F-003-deployment-readiness` | 0/3 | None | Depends on F-001,F-002 |
 
@@ -12,3 +12,4 @@
 - 2026-12-16 `TF-001` (`feature/F-001-template-foundation`): scaffolded static skeleton (`index.html`, `assets/css|js|images/.gitkeep`, `data/.gitkeep`). Evidence: `find . -maxdepth 3 -type f -not -path './.git/*' | sort`; `rg -n "react|jsx|wowjs|bootstrap" index.html assets` (no matches). Status: done.
 - 2026-12-16 `TF-002` (`feature/F-001-template-foundation`): added semantic page shell/containers/hooks in `index.html` (logo/name/tagline/links/status/favicon/script). Evidence: required IDs present; no hardcoded link URLs/cards; local serve HTTP 200. Status: done.
 - 2026-12-16 `TF-003` (`feature/F-001-template-foundation`): implemented Modern Premium base styles and theme CSS variables in `assets/css/style.css`. Evidence: banned-deps grep clean; local serve HTTP 200 for HTML/CSS. Status: done.
+- 2026-12-16 `TF-004` (`feature/F-001-template-foundation`): added mobile-first responsive layout rules and overflow guards in `assets/css/style.css`. Evidence: headless Chrome screenshots 360/390/768/1440 (`/tmp/qr-*.png`), serve HTTP 200. Status: done.

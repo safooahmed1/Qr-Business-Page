@@ -20,3 +20,10 @@
 - Commit: `feat(TF-003): implement modern premium base styles` (hash recorded in build log/report)
 - Summary: أضيفت أنماط Modern Premium الأساسية في `assets/css/style.css` مع CSS theme variables (`--color-primary/bg/text` وغيرها)، تنسيق hero/links/status/footer، وحالات hover/focus للبطاقات.
 - Evidence: `rg` لا توجد dependencies محظورة؛ local static serve أعاد HTTP 200 لـ `index.html` و`assets/css/style.css`.
+
+## 2026-12-16 — TF-004
+- Status: `done`
+- Branch: `feature/F-001-template-foundation`
+- Commit: `feat(TF-004): add responsive mobile-first layout` (hash recorded in build log/report)
+- Summary: أضيفت قواعد responsive mobile-first (420/768/1200)، منع overflow (`overflow-x:hidden`)، تحسين مسافات الموبايل، واستخدام `100svh`.
+- Evidence: static serve HTTP 200; headless Chrome screenshots at 360x800/390x844/768x1024/1440x900 (`/tmp/qr-360.png`,`/tmp/qr-390.png`,`/tmp/qr-768.png`,`/tmp/qr-1440.png`) reviewed; no horizontal overflow indicators.
