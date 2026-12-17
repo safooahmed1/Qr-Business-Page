@@ -3,8 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="صفحة روابط الأعمال">
+  <meta name="theme-color" content="#111827">
   <title>QR Business Page</title>
+  <link rel="icon" href="assets/images/logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <main id="app" class="page" aria-labelledby="business-name">
+    <header class="hero" aria-label="معلومات النشاط">
+      <div class="brand-mark">
+        <img id="brand-logo" class="brand-logo" src="assets/images/logo.png" alt="شعار النشاط" width="112" height="112" loading="eager" decoding="async">
+      </div>
+      <p class="eyebrow">روابط رسمية</p>
+      <h1 id="business-name" class="business-name">اسم النشاط</h1>
+      <p id="business-tagline" class="business-tagline">وصف قصير للنشاط</p>
+    </header>
+
+    <section class="links-section" aria-labelledby="links-heading">
+      <div class="section-head">
+        <h2 id="links-heading" class="section-title">تواصل معنا</h2>
+      </div>
+      <p id="page-status" class="page-status" role="status" aria-live="polite">جارٍ تحميل الروابط...</p>
+      <div id="links-container" class="links-container" aria-label="قائمة الروابط"></div>
+    </section>
+
+    <footer class="page-footer">
+      <p class="footer-note">امسح رمز QR للوصول السريع إلى روابطنا</p>
+    </footer>
+  </main>
+
+  <noscript>
+    <p class="noscript-message">يرجى تفعيل JavaScript لعرض الروابط.</p>
+  </noscript>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
