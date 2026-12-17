@@ -34,3 +34,10 @@
 - Commit: `feat(TF-005): add initial-load reveal animations` (hash recorded in build log/report)
 - Summary: أضيفت حركة initial-load فقط (logo أولاً ثم المحتوى، وبطاقات `.reveal-card` بتتابع) عبر CSS keyframes + hooks (`is-ready/reveal-*`) مع fallback لـ `prefers-reduced-motion`.
 - Evidence: `rg` no WOW/scroll triggers; headless screenshots at 100ms vs 1200ms (`/tmp/qr-anim-100.png`, `/tmp/qr-anim-1200.png`) show progression.
+
+## 2026-12-16 — TF-006
+- Status: `done`
+- Branch: `feature/F-001-template-foundation`
+- Commit: `feat(TF-006): add default logo asset and favicon wiring` (hash recorded in build log/report)
+- Summary: أضيف أصل الشعار الافتراضي `assets/images/logo.png` (placeholder PNG قابل للاستبدال لكل عميل) مع تأكيد ربط favicon و`#brand-logo` + alt fallback.
+- Evidence: `file`/PIL confirm 256x256 PNG; static serve HTML 200 and logo 200 (`image/png`, 4683 bytes); headless screenshot `/tmp/qr-tf006.png`.
