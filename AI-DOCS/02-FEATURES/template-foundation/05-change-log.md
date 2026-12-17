@@ -27,3 +27,10 @@
 - Commit: `feat(TF-004): add responsive mobile-first layout` (hash recorded in build log/report)
 - Summary: أضيفت قواعد responsive mobile-first (420/768/1200)، منع overflow (`overflow-x:hidden`)، تحسين مسافات الموبايل، واستخدام `100svh`.
 - Evidence: static serve HTTP 200; headless Chrome screenshots at 360x800/390x844/768x1024/1440x900 (`/tmp/qr-360.png`,`/tmp/qr-390.png`,`/tmp/qr-768.png`,`/tmp/qr-1440.png`) reviewed; no horizontal overflow indicators.
+
+## 2026-12-16 — TF-005
+- Status: `done`
+- Branch: `feature/F-001-template-foundation`
+- Commit: `feat(TF-005): add initial-load reveal animations` (hash recorded in build log/report)
+- Summary: أضيفت حركة initial-load فقط (logo أولاً ثم المحتوى، وبطاقات `.reveal-card` بتتابع) عبر CSS keyframes + hooks (`is-ready/reveal-*`) مع fallback لـ `prefers-reduced-motion`.
+- Evidence: `rg` no WOW/scroll triggers; headless screenshots at 100ms vs 1200ms (`/tmp/qr-anim-100.png`, `/tmp/qr-anim-1200.png`) show progression.

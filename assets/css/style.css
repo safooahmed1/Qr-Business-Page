@@ -385,3 +385,78 @@ h2 {
     padding: 64px 0 48px;
   }
 }
+
+.reveal-logo,
+.reveal-item,
+.reveal-card {
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+}
+
+.is-ready .reveal-logo {
+  animation: reveal-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 80ms forwards;
+}
+
+.is-ready .reveal-item {
+  animation: reveal-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.is-ready .reveal-item:nth-of-type(1) {
+  animation-delay: 220ms;
+}
+
+.is-ready .reveal-item:nth-of-type(2) {
+  animation-delay: 320ms;
+}
+
+.is-ready .reveal-item:nth-of-type(3) {
+  animation-delay: 420ms;
+}
+
+.is-ready .links-section.reveal-item {
+  animation-delay: 520ms;
+}
+
+.is-ready .page-footer.reveal-item {
+  animation-delay: 620ms;
+}
+
+.is-ready .links-container .reveal-card {
+  animation: reveal-rise 620ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.is-ready .links-container .reveal-card:nth-child(1) { animation-delay: 620ms; }
+.is-ready .links-container .reveal-card:nth-child(2) { animation-delay: 700ms; }
+.is-ready .links-container .reveal-card:nth-child(3) { animation-delay: 780ms; }
+.is-ready .links-container .reveal-card:nth-child(4) { animation-delay: 860ms; }
+.is-ready .links-container .reveal-card:nth-child(5) { animation-delay: 940ms; }
+.is-ready .links-container .reveal-card:nth-child(6) { animation-delay: 1020ms; }
+.is-ready .links-container .reveal-card:nth-child(7) { animation-delay: 1100ms; }
+.is-ready .links-container .reveal-card:nth-child(8) { animation-delay: 1180ms; }
+.is-ready .links-container .reveal-card:nth-child(9) { animation-delay: 1260ms; }
+.is-ready .links-container .reveal-card:nth-child(10) { animation-delay: 1340ms; }
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-logo,
+  .reveal-item,
+  .reveal-card,
+  .is-ready .reveal-logo,
+  .is-ready .reveal-item,
+  .is-ready .links-container .reveal-card {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
