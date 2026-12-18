@@ -1,0 +1,38 @@
+# Verification Matrix
+
+## 1. Task Verification
+| Task ID | Requirement IDs | Acceptance Criteria | Focused Checks | Broader Checks | Manual Evidence | Required for Done |
+|---|---|---|---|---|---|---|
+| TF-001 | REQ-STACK-001,REQ-STACK-007..010,REQ-REPO-004 | AC-TF-001 | `find . -maxdepth 3 -type f \| sort` | none | tree screenshot/output | Yes |
+| TF-002 | REQ-DATA-018,REQ-DATA-021,REQ-PRES-003,REQ-PRES-012 | AC-TF-003,AC-TF-004 | source inspection for no hardcoded cards | serve page | DOM snapshot | Yes |
+| TF-003 | REQ-DES-001..003,REQ-DES-005,REQ-DES-008,REQ-PRES-001 | AC-TF-002 | static serve visual check | responsive check | screenshot | Yes |
+| TF-004 | REQ-DES-004,REQ-ACC-009 | AC-TF-002 | viewport 360/768/1440 | none | screenshots | Yes |
+| TF-005 | REQ-ANIM-001..005,REQ-ACC-010 | AC-TF-005 | reload observation | reduced-motion visual check | screen recording note | Yes |
+| TF-006 | REQ-PRES-003 | AC-TF-004 | favicon/logo load | none | screenshot | Yes |
+| DCR-001 | REQ-STACK-003,REQ-DATA-016,REQ-DATA-023 | AC-DCR-001 | console no errors | serve page | console output | Yes |
+| DCR-002 | REQ-DATA-004..009,REQ-DES-009 | AC-DCR-001,AC-DCR-002 | `python3 -m json.tool data/*.json` | none | command output | Yes |
+| DCR-003 | REQ-DATA-017,REQ-DATA-019,REQ-DATA-020,REQ-ACC-004,REQ-ACC-005 | AC-DCR-002 | add/remove JSON object + reload | none | DOM count | Yes |
+| DCR-004 | REQ-DATA-005..007,REQ-PRES-004,REQ-ACC-003 | AC-DCR-001 | edit business.json + reload | none | screenshot | Yes |
+| DCR-005 | REQ-DATA-026..030,REQ-ACC-008 | AC-DCR-004 | invalid fixture | `rg` for unsafe patterns | DOM/console evidence | Yes |
+| DCR-006 | REQ-DATA-010..015,REQ-PRES-006,REQ-ACC-007 | AC-DCR-003,AC-DCR-005 | href/rel/target inspection + click | none | manual click notes | Yes |
+| DR-001 | REQ-REPO-003,REQ-REPO-005 | AC-DR-001 | `git status --short` | none | status output | Yes |
+| DR-002 | REQ-ACC-001..010 | AC-DR-002 | checklist dry run | none | checklist notes | Yes |
+| DR-003 | REQ-DEP-001..005,REQ-REPO-008,REQ-ACC-012 | AC-DR-003,AC-DR-004 | README review | deploy checklist review | doc evidence | Yes |
+
+## 2. Feature Verification
+| Feature | Full Suite | Integration Scenarios | Build Required | Merge-Ready Evidence |
+|---|---|---|---|---|
+| F-001 | all TF checks + responsive/animation smoke | F-002 container readiness | No (static) | screenshots + command outputs |
+| F-002 | all DCR checks + JSON edit/invalid scenarios | F-001+F-002 render integration | No (static) | DOM/href/console evidence |
+| F-003 | all DR checks + full smoke checklist | end-to-end local preview | No (static) | README/checklist evidence |
+
+## 3. Project and Release Verification
+- Full smoke manual from `tests/smoke-manual.md`.
+- Confirm no banned dependencies/frameworks.
+- Confirm Cloudflare Pages config documented; actual deployment evidence captured when user executes deployment.
+
+## 4. Unavailable Checks and Required Blockers
+| Check | Status | Reason | Blocker |
+|---|---|---|---|
+| Real Cloudflare production deployment | blocked until user action | requires Cloudflare account/repo connection by user | External user action |
+| Remote push/PR validation | blocked until user action | remote sync manual | Explicit user instruction |
