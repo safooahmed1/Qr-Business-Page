@@ -1,5 +1,12 @@
 # Change Log — Dynamic Content Rendering
 
+## 2026-12-20 — DCR-002
+- Status: `done`
+- Branch: `feature/F-002-dynamic-content-rendering`
+- Commit: `feat(DCR-002): add business and links json schemas` (hash recorded in build log/report)
+- Summary: أُضيف `data/business.json` ببيانات PRESS STORE التجريبية (الاسم، الوصف، `logo.src/alt`، وألوان الثيم المطابقة لمتغيرات F-001) و`data/links.json` كمصفوفة عنصرين valid (`website` و`whatsapp`) بالقيم canonical lowercase، مع حقول `id` فريدة و`visible`/`icon`/`order`. حُذف `data/.gitkeep` بعد إضافة الملفات.
+- Evidence: `python3 -m json.tool` نجح للملفين؛ فحص عقد schema عبر Node تحقق من الحقول المطلوبة وتفرد IDs والأنواع المدعومة وصحة ألوان hex؛ static server أعاد HTTP 200 `application/json` للملفين؛ `rg` لأنماط `innerHTML`/`javascript:`/`<script>` في `data` بلا نتائج.
+
 ## 2026-12-20 — DCR-001
 - Status: `done`
 - Branch: `feature/F-002-dynamic-content-rendering`

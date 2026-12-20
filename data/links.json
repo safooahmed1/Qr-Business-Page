@@ -1,0 +1,20 @@
+[
+  {
+    "id": "website-main",
+    "type": "website",
+    "title": "الموقع الإلكتروني",
+    "url": "https://example.com/press-store",
+    "visible": true,
+    "icon": "website",
+    "order": 1
+  },
+  {
+    "id": "whatsapp-main",
+    "type": "whatsapp",
+    "title": "تواصل عبر واتساب",
+    "url": "https://wa.me/15551234567",
+    "visible": true,
+    "icon": "whatsapp",
+    "order": 2
+  }
+]

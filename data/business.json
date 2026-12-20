@@ -1,0 +1,13 @@
+{
+  "name": "PRESS STORE",
+  "tagline": "حلول الطباعة والتصميم",
+  "logo": {
+    "src": "assets/images/logo.png",
+    "alt": "PRESS STORE"
+  },
+  "theme": {
+    "primaryColor": "#c9a96a",
+    "backgroundColor": "#0b1020",
+    "textColor": "#f5f7fb"
+  }
+}
