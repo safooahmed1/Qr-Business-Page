@@ -1,5 +1,12 @@
 # Change Log — Dynamic Content Rendering
 
+## 2026-12-20 — F-002 merge
+- Status: `merged`
+- Branch: `feature/F-002-dynamic-content-rendering` → `main`
+- Merge: fast-forward merge into existing `main` at `2b739a8` (advanced from `3e683f6`) after explicit user authorization.
+- Summary: دُمجت F-002 بالكامل في `main` بعد اكتمال DCR-001..DCR-006 وتحديث سجلات التسليم.
+- Evidence: post-merge JSON validity and JS syntax checks passed; banned/unsafe-pattern `rg` clean; static serve returned HTTP 200 for index/css/js/JSON; DOM-stub profiles/links checks passed; server fixtures confirmed 2→3→1 cards, 3 valid cards from mixed invalid fixture, 6 cards with safe href/target/rel for all link types, and empty state for all-invalid fixture; `data/links.json` restored unchanged; F-001 containers/script hook intact.
+
 ## 2026-12-20 — DCR-006
 - Status: `done`
 - Branch: `feature/F-002-dynamic-content-rendering`

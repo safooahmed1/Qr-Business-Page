@@ -23,7 +23,7 @@
 | Feature | Full Suite | Integration Scenarios | Build Required | Merge-Ready Evidence |
 |---|---|---|---|---|
 | F-001 | all TF checks + responsive/animation smoke | F-002 container readiness | No (static) | screenshots + command outputs |
-| F-002 | all DCR checks + JSON edit/invalid scenarios | F-001+F-002 render integration | No (static) | merge-ready: DCR-001..006 verified; DOM/href/console evidence via Node DOM stub (no browser binary) |
+| F-002 | all DCR checks + JSON edit/invalid scenarios | F-001+F-002 render integration | No (static) | merged to `main` at `2b739a8`: DCR-001..006 verified; post-merge DOM/href/console evidence via Node DOM stub (no browser binary) |
 | F-003 | all DR checks + full smoke checklist | end-to-end local preview | No (static) | README/checklist evidence |
 
 ## 3. Project and Release Verification
