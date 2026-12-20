@@ -4,7 +4,7 @@
 | Scope ID | Type | Status | Branch | Completed/Total | Last Evidence | Blockers |
 |---|---|---|---|---:|---|---|
 | F-001 | feature | merged | `main` (from `feature/F-001-template-foundation`) | 6/6 | TF-001..TF-006 verified; merged to `main` at `46b6da5`; post-merge serve checks passed | None |
-| F-002 | feature | in-progress | `feature/F-002-dynamic-content-rendering` | 2/6 | DCR-002 verified (PRESS STORE JSON schemas valid, contract check passed, static serve JSON 200) | None |
+| F-002 | feature | in-progress | `feature/F-002-dynamic-content-rendering` | 3/6 | DCR-003 verified (dynamic `renderLinks` via DOM+map, JSON add/remove 2→3→1, states pass) | None |
 | F-003 | feature | planned | `feature/F-003-deployment-readiness` | 0/3 | None | Depends on F-001,F-002 |
 
 ## 2. Activity
@@ -18,3 +18,4 @@
 - 2026-12-20 `F-001` (`feature/F-001-template-foundation` → `main`): fast-forward merge into newly created `main` at `46b6da5` after explicit user authorization. Evidence: post-merge static serve returned index/css/logo HTTP 200; banned-deps `rg` clean. Status: merged.
 - 2026-12-20 `DCR-001` (`feature/F-002-dynamic-content-rendering`): created vanilla ES modules `assets/js/main.js` and `assets/js/render.js` with DOM container lookup/bootstrap; `index.html` script hook already present. Evidence: `node --input-type=module --check` passed; DOM-stub bootstrap checks for ready/loading states logged 0 console errors; static server HTTP 200 for modules/index; banned-dependency/unsafe-pattern `rg` clean. Limitation: no browser binary installed, so real-browser console not captured. Status: done.
 - 2026-12-20 `DCR-002` (`feature/F-002-dynamic-content-rendering`): added `data/business.json` (PRESS STORE demo profile with logo + theme colors) and `data/links.json` (2 canonical LinkItems: website, whatsapp); removed `data/.gitkeep`. Evidence: `python3 -m json.tool` passed for both; Node schema contract check passed; static server returned HTTP 200 `application/json` for both; unsafe-pattern `rg` in `data` clean. Status: done.
+- 2026-12-20 `DCR-003` (`feature/F-002-dynamic-content-rendering`): implemented `renderLinks`/`createLinkCard` in `render.js` (DOM APIs + `map()`, `.reveal-card` hook) and fetch/render orchestration with loading/empty/error states in `main.js`. Evidence: syntax check passed; DOM-stub render checks 2→3→1→0 passed; static-server integration with temporary JSON add/remove rendered 2→3→1 cards then restored `links.json` unchanged; loading→DOMContentLoaded, empty, and fetch-error checks passed; unsafe-pattern `rg` clean. Limitation: no browser binary, verification used Node DOM stub. Status: done.

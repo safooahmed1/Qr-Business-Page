@@ -1,5 +1,12 @@
 # Change Log — Dynamic Content Rendering
 
+## 2026-12-20 — DCR-003
+- Status: `done`
+- Branch: `feature/F-002-dynamic-content-rendering`
+- Commit: `feat(DCR-003): render link cards dynamically from json` (hash recorded in build log/report)
+- Summary: أُضيفت `createLinkCard` و`renderLinks` في `render.js` لبناء بطاقات `<a>` عبر DOM APIs و`textContent` واستخدام `map()`، مع `.link-card.reveal-card` لتفعيل حركة F-001. `main.js` يجلب `data/links.json` ويعرض حالات التحميل/الفراغ/الخطأ ويستدعي `renderLinks` بدون تكرار منطق العرض. لم يُعدّل `index.html` ولا توجد بطاقات hardcoded.
+- Evidence: `node --input-type=module --check` نجح للملفين؛ فحص DOM-stub: `renderLinks` أنتج `2→3→1→0` بطاقات مع الخصائص الصحيحة؛ تكامل static server مع تعديل JSON مؤقت (إضافة ثم حذف) أنتج `2→3→1` بطاقات مطابقة ثم استُعيد `links.json` دون تغيير؛ حالات `loading→DOMContentLoaded` والقائمة الفارغة وفشل fetch نجحت؛ `rg` للأنماط الممنوعة بلا نتائج. القيد: لا يوجد متصفح في البيئة، لذا التحقق استخدم Node DOM stub.
+
 ## 2026-12-20 — DCR-002
 - Status: `done`
 - Branch: `feature/F-002-dynamic-content-rendering`

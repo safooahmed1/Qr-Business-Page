@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "chrom-devtools-mcp@latest"
+        ]
+      }
+    }
+  }
+}
