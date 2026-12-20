@@ -41,3 +41,10 @@
 - Commit: `feat(TF-006): add default logo asset and favicon wiring` (hash recorded in build log/report)
 - Summary: أضيف أصل الشعار الافتراضي `assets/images/logo.png` (placeholder PNG قابل للاستبدال لكل عميل) مع تأكيد ربط favicon و`#brand-logo` + alt fallback.
 - Evidence: `file`/PIL confirm 256x256 PNG; static serve HTML 200 and logo 200 (`image/png`, 4683 bytes); headless screenshot `/tmp/qr-tf006.png`.
+
+## 2026-12-20 — F-001 merge
+- Status: `merged`
+- Branch: `feature/F-001-template-foundation` → `main`
+- Merge: fast-forward/main created at `46b6da5` (main did not exist before)
+- Summary: دُمجت F-001 بالكامل في `main` بعد اكتمال TF-001..TF-006 وتحديث سجلات التسليم.
+- Evidence: post-merge static serve returned `index.html` 200 `text/html`, `style.css` 200 `text/css`, `logo.png` 200 `image/png`; banned-deps `rg` returned no matches.

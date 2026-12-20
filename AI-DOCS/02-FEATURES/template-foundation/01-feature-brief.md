@@ -6,7 +6,7 @@
 - **Kind:** `business`
 - **Parent Feature:** `None`
 - **Owner:** `Unassigned`
-- **Status:** `planned`
+- **Status:** `merged`
 
 ## 2. Summary
 إنشاء الهيكل الأساسي لصفحة QR Business Page باستخدام HTML/CSS/Vanilla JS footprint فقط، مع تطبيق تصميم Modern Premium المعتمد من V1.2، وتجهيز حاويات العرض والحركة الأولية دون hardcode لمحتوى روابط العميل.

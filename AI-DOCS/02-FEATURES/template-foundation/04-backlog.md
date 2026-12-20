@@ -25,4 +25,4 @@
 
 - **Completed:** 6/6
 - **Next ready task:** `None`
-- **Feature status:** `merge-ready`
+- **Feature status:** `merged`

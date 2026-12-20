@@ -13,8 +13,8 @@
 ## 2. Branch Registry
 | Branch | Type | Parent/Created From | Owner Workstream | Task IDs | Merge Target | Merge Prerequisites | Status |
 |---|---|---|---|---|---|---|---|
-| `main` | default | None | Maintainer | None | None | N/A | planned |
-| `feature/F-001-template-foundation` | feature | `main` | WS-TF-01 | TF-001..TF-006 | `main` | all F-001 tasks done + feature verification | planned |
+| `main` | default | None | Maintainer | None | None | N/A | active |
+| `feature/F-001-template-foundation` | feature | `main` | WS-TF-01 | TF-001..TF-006 | `main` | all F-001 tasks done + feature verification | merged |
 | `feature/F-002-dynamic-content-rendering` | feature | `main` after F-001 merge | WS-DCR-01 | DCR-001..DCR-006 | `main` | F-001 merged, all F-002 tasks done + verification | planned |
 | `feature/F-003-deployment-readiness` | feature | `main` after F-002 merge | WS-DR-01 | DR-001..DR-003 | `main` | F-002 merged, all F-003 tasks done + verification | planned |
 

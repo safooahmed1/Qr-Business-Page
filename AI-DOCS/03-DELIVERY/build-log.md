@@ -3,7 +3,7 @@
 ## 1. Current Status
 | Scope ID | Type | Status | Branch | Completed/Total | Last Evidence | Blockers |
 |---|---|---|---|---:|---|---|
-| F-001 | feature | merge-ready | `feature/F-001-template-foundation` | 6/6 | TF-001..TF-006 verified (static serve + responsive/animation/logo checks) | None |
+| F-001 | feature | merged | `main` (from `feature/F-001-template-foundation`) | 6/6 | TF-001..TF-006 verified; merged to `main` at `46b6da5`; post-merge serve checks passed | None |
 | F-002 | feature | planned | `feature/F-002-dynamic-content-rendering` | 0/6 | None | Depends on F-001 |
 | F-003 | feature | planned | `feature/F-003-deployment-readiness` | 0/3 | None | Depends on F-001,F-002 |
 
@@ -15,3 +15,4 @@
 - 2026-12-16 `TF-004` (`feature/F-001-template-foundation`): added mobile-first responsive layout rules and overflow guards in `assets/css/style.css`. Evidence: headless Chrome screenshots 360/390/768/1440 (`/tmp/qr-*.png`), serve HTTP 200. Status: done.
 - 2026-12-16 `TF-005` (`feature/F-001-template-foundation`): added initial-load reveal animation hooks (`is-ready/reveal-*`) and staggered CSS keyframes with reduced-motion fallback. Evidence: no WOW/scroll triggers; 100ms/1200ms screenshots (`/tmp/qr-anim-*.png`). Status: done.
 - 2026-12-16 `TF-006` (`feature/F-001-template-foundation`): added default `assets/images/logo.png` and confirmed favicon/logo wiring + fallback. Evidence: PNG 256x256 valid; serve logo 200 image/png; screenshot `/tmp/qr-tf006.png`. Status: done.
+- 2026-12-20 `F-001` (`feature/F-001-template-foundation` → `main`): fast-forward merge into newly created `main` at `46b6da5` after explicit user authorization. Evidence: post-merge static serve returned index/css/logo HTTP 200; banned-deps `rg` clean. Status: merged.

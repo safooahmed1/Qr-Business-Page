@@ -4,7 +4,7 @@
 
 | Feature ID | Slug | Kind | Parent | Status | Owner | Dependencies | Summary |
 |---|---|---|---|---|---|---|---|
-| F-001 | `template-foundation` | business | None | planned | Unassigned | None | الهيكل البصري الثابت، Modern Premium، التجاوب، والحركة |
+| F-001 | `template-foundation` | business | None | merged | Unassigned | None | الهيكل البصري الثابت، Modern Premium، التجاوب، والحركة |
 | F-002 | `dynamic-content-rendering` | business | None | planned | Unassigned | F-001 | قراءة JSON، التحقق، وتوليد البطاقات ديناميكياً |
 | F-003 | `deployment-readiness` | platform | None | planned | Unassigned | F-001, F-002 | تنظيف المستودع، التوثيق، وفحص جاهزية Cloudflare Pages |
 
