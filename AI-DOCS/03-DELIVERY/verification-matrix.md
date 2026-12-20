@@ -16,7 +16,7 @@
 | DCR-005 | REQ-DATA-026..030,REQ-PRES-005,REQ-PRES-007,REQ-ACC-008,REQ-STACK-011 | AC-DCR-004 | invalid fixture mixed + all-invalid; `normalizeLink` unit checks | `rg` for unsafe patterns; static server integration | command output (Node DOM stub; no browser binary) | Yes |
 | DCR-006 | REQ-DATA-010..015,REQ-PRES-006,REQ-ACC-007 | AC-DCR-003,AC-DCR-005 | `buildSafeHref`/`normalizeLink`/`createLinkCard` unit checks for all 6 types; href/target/rel/class inspection | static-server original (2 cards) + six-type fixture (6 cards safe attrs) + mixed/all-invalid regression; F-001 containers/hook + HTTP 200 page/assets/JSON | DOM-stub href/target/rel assertions (Node DOM stub; no browser binary for real click/screenshot) | Yes |
 | DR-001 | REQ-REPO-003,REQ-REPO-005 | AC-DR-001 | `git status --short`; `git ls-files -i -c --exclude-standard`; `git check-ignore` on source/data paths | none | `git status --short` shows `.gitignore` as only new task file (pre-existing untracked `QR-Business-PRD.md` untouched); no tracked files ignored; source/data paths not ignored | Yes |
-| DR-002 | REQ-ACC-001..010 | AC-DR-002 | checklist dry run | none | checklist notes | Yes |
+| DR-002 | REQ-ACC-001..010 | AC-DR-002 | checklist doc review; dry-run JSON validity, banned/unsafe `rg`, static server HTTP 200 | none | `tests/smoke-manual.md` covers all required areas; dry-run commands passed; full browser manual run deferred to feature gate | Yes |
 | DR-003 | REQ-DEP-001..005,REQ-REPO-008,REQ-ACC-012 | AC-DR-003,AC-DR-004 | README review | deploy checklist review | doc evidence | Yes |
 
 ## 2. Feature Verification

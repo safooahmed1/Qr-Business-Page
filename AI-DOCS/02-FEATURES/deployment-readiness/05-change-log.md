@@ -1,5 +1,12 @@
 # Change Log — Deployment Readiness
 
+## 2026-12-20 — DR-002
+- Status: `done`
+- Branch: `feature/F-003-deployment-readiness`
+- Commit: `docs(DR-002): add manual smoke checklist` (hash recorded in build log/report)
+- Summary: أُضيف `tests/smoke-manual.md` كقائمة تحقق يدوية شاملة تغطي static server المحلي، صلاحية JSON والـ greps الأمنية، تعديل/fallback بيانات النشاط، إضافة/حذف الروابط، معالجة البيانات الناقصة/المخفية/غير الصالحة، أنواع الروابط الستة وسمات الأمان، viewports المتجاوبة، حركة التحميل الأولي وreduced motion، إمكانية الوصول، نظافة المستودع، فحص ما بعد النشر على Cloudflare Pages، troubleshooting، وسجل نتائج.
+- Evidence: مراجعة الوثيقة مقابل `AC-DR-002` والمتطلبات `REQ-ACC-001..010` (مع `REQ-ACC-006`)؛ dry-run: `python3 -m json.tool` نجح للملفين؛ `rg "react|jsx|wowjs|bootstrap" index.html assets` بلا نتائج؛ `rg "innerHTML|javascript:|document.write|eval\(" assets/js` بلا نتائج؛ static server أعاد HTTP 200 لـ `/` وJSON وCSS وJS والشعار. القيد: التشغيل اليدوي الكامل في المتصفح (click/screenshot) مؤجل لبوابة تحقق الميزة.
+
 ## 2026-12-20 — DR-001
 - Status: `done`
 - Branch: `feature/F-003-deployment-readiness`
