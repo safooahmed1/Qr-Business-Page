@@ -1,5 +1,12 @@
 # Change Log — Deployment Readiness
 
+## 2026-12-20 — DR-003 & F-003 feature gate
+- Status: `done` / Feature: `merge-ready`
+- Branch: `feature/F-003-deployment-readiness`
+- Commit: `docs(DR-003): add readme and cloudflare deployment guide` (hash recorded in build log/report)
+- Summary: أُضيف `README.md` شاملاً: نظرة عامة والهيكل، التشغيل المحلي عبر static server، مخططات/أمثلة `business.json` و`links.json` مع الأنواع الستة وقواعد التحقق والأمان، استبدال الشعار، نظافة Git وعدم وجود أسرار، إعداد Cloudflare Pages (ربط repo، فرع الإنتاج `main` وفق A-001، preset `None`، بلا build command، output `/`)، مسار النشر التلقائي، نموذج URL مستقل لكل عميل عبر البيانات/الأصول فقط مع توضيح أن الطباعة خارج النطاق، troubleshooting، ومرجع smoke checklist. كما روجعت كل معايير `AC-DR-001..004` وأُعلنت الميزة `merge-ready`.
+- Evidence: مراجعة README مقابل `AC-DR-001/003/004`؛ رابط `tests/smoke-manual.md` موجود؛ JSON validity (`python3 -m json.tool`) نجح؛ static server أعاد HTTP 200 لـ `/` وJSON وCSS وJS والشعار؛ فحص الأسرار/الاعتماديات سليم (ذكر التحذير فقط)؛ `git status --short` يُظهر `README.md` الجديد فقط مع بقاء `QR-Business-PRD.md` غير المتتبع دون مساس. القيد: لا يوجد متصفح في البيئة، لذا بنود checklist التي تتطلب click/screenshot والنشر الفعلي على Cloudflare مؤجلة لتنفيذ المستخدم (موثقة في verification matrix). Feature verification suite للميزة (docs-only) مكتملة.
+
 ## 2026-12-20 — DR-002
 - Status: `done`
 - Branch: `feature/F-003-deployment-readiness`

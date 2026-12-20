@@ -17,14 +17,14 @@
 | DCR-006 | REQ-DATA-010..015,REQ-PRES-006,REQ-ACC-007 | AC-DCR-003,AC-DCR-005 | `buildSafeHref`/`normalizeLink`/`createLinkCard` unit checks for all 6 types; href/target/rel/class inspection | static-server original (2 cards) + six-type fixture (6 cards safe attrs) + mixed/all-invalid regression; F-001 containers/hook + HTTP 200 page/assets/JSON | DOM-stub href/target/rel assertions (Node DOM stub; no browser binary for real click/screenshot) | Yes |
 | DR-001 | REQ-REPO-003,REQ-REPO-005 | AC-DR-001 | `git status --short`; `git ls-files -i -c --exclude-standard`; `git check-ignore` on source/data paths | none | `git status --short` shows `.gitignore` as only new task file (pre-existing untracked `QR-Business-PRD.md` untouched); no tracked files ignored; source/data paths not ignored | Yes |
 | DR-002 | REQ-ACC-001..010 | AC-DR-002 | checklist doc review; dry-run JSON validity, banned/unsafe `rg`, static server HTTP 200 | none | `tests/smoke-manual.md` covers all required areas; dry-run commands passed; full browser manual run deferred to feature gate | Yes |
-| DR-003 | REQ-DEP-001..005,REQ-REPO-008,REQ-ACC-012 | AC-DR-003,AC-DR-004 | README review | deploy checklist review | doc evidence | Yes |
+| DR-003 | REQ-DEP-001..005,REQ-REPO-008,REQ-ACC-012 | AC-DR-001,AC-DR-003,AC-DR-004 | README review against AC-DR-001/003/004; JSON validity; static serve smoke | deploy checklist review / smoke-manual link | `README.md` documents local preview, JSON schemas, Git hygiene/no secrets, Cloudflare static setup (repo connect, `main` branch A-001, no build command, output `/`), deploy flow, per-client URL model, printing out of scope; commands/link verified | Yes |
 
 ## 2. Feature Verification
 | Feature | Full Suite | Integration Scenarios | Build Required | Merge-Ready Evidence |
 |---|---|---|---|---|
 | F-001 | all TF checks + responsive/animation smoke | F-002 container readiness | No (static) | screenshots + command outputs |
 | F-002 | all DCR checks + JSON edit/invalid scenarios | F-001+F-002 render integration | No (static) | merged to `main` at `2b739a8`: DCR-001..006 verified; post-merge DOM/href/console evidence via Node DOM stub (no browser binary) |
-| F-003 | all DR checks + full smoke checklist | end-to-end local preview | No (static) | README/checklist evidence |
+| F-003 | all DR checks + full smoke checklist | end-to-end local preview | No (static) | DR-001..DR-003 done; README/checklist/gitignore evidence; dry-run JSON valid, greps clean, static serve HTTP 200; browser manual + Cloudflare deploy are user-executed external checks |
 
 ## 3. Project and Release Verification
 - Full smoke manual from `tests/smoke-manual.md`.
