@@ -2,6 +2,7 @@ import {
   applyBusinessProfile,
   getPageElements,
   hasRequiredElements,
+  normalizeLinks,
   renderLinks,
 } from "./render.js";
 
@@ -49,13 +50,21 @@ async function loadPage(elements) {
     return;
   }
 
-  const links = linksResult.value;
+  const rawLinks = linksResult.value;
 
-  if (!Array.isArray(links)) {
+  if (!Array.isArray(rawLinks)) {
     console.error("QR Business Page: links data must be an array.");
     renderLinks([], elements.linksContainer);
     elements.pageStatus.textContent = STATUS_MESSAGES.linksError;
     return;
+  }
+
+  const links = normalizeLinks(rawLinks);
+
+  if (links.length !== rawLinks.length) {
+    console.warn(
+      `QR Business Page: skipped ${rawLinks.length - links.length} hidden or invalid link item(s).`
+    );
   }
 
   if (links.length === 0) {

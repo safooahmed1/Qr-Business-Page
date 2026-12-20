@@ -1,5 +1,12 @@
 # Change Log — Dynamic Content Rendering
 
+## 2026-12-20 — DCR-005
+- Status: `done`
+- Branch: `feature/F-002-dynamic-content-rendering`
+- Commit: `feat(DCR-005): validate and filter link data safely` (hash recorded in build log/report)
+- Summary: أُضيفت `isSafeUrl` و`normalizeLink` و`normalizeLinks` في `render.js` للتحقق من الحقول المطلوبة وتطبيع النوع lowercase وتصفية المخفي (`visible:false`) وتجاهل IDs المكررة ورفض مخططات/عناوين URL غير الآمنة (`javascript:`, `data:`, `https://` الناقص) مع التحقق من أرقام الهاتف ودعم `tel:` وترتيب `order` الثابت. `main.js` يطبع تحذيرًا بعدد العناصر المتجاهلة دون بيانات حساسة ويعرض الحالة الفارغة عند عدم بقاء روابط صالحة.
+- Evidence: `node --input-type=module --check` نجح؛ فحص وحدة لـ `isSafeUrl`/`normalizeLink`/`normalizeLinks` نجح؛ static server مع fixture مختلط عرض 3 بطاقات صالحة فقط (بما فيها عنوان `<script>` كنص حرفي دون إنشاء عنصر script) مع تحذير واحد و0 أخطاء console؛ fixture كله غير صالح عرض 0 بطاقات وحالة فارغة؛ استُعيد `links.json` دون تغيير؛ `rg` للأنماط الممنوعة بلا نتائج. القيد: لا يوجد متصفح في البيئة، لذا التحقق استخدم Node DOM stub.
+
 ## 2026-12-20 — DCR-004
 - Status: `done`
 - Branch: `feature/F-002-dynamic-content-rendering`

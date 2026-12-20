@@ -22,6 +22,138 @@ export function hasRequiredElements(elements) {
   return Object.values(elements).every(Boolean);
 }
 
+export const SUPPORTED_LINK_TYPES = Object.freeze([
+  "website",
+  "whatsapp",
+  "instagram",
+  "instapay",
+  "google_maps",
+  "phone",
+]);
+
+const SAFE_URL_PROTOCOLS = Object.freeze(["https:", "http:", "tel:"]);
+const PHONE_VALUE_PATTERN = /^\+?[0-9]+$/;
+
+export function isSafeUrl(value, allowedProtocols = SAFE_URL_PROTOCOLS) {
+  const candidate = normalizeText(value);
+
+  if (!candidate) {
+    return false;
+  }
+
+  try {
+    const parsed = new URL(candidate);
+
+    if (!allowedProtocols.includes(parsed.protocol)) {
+      return false;
+    }
+
+    if (parsed.protocol === "tel:") {
+      return PHONE_VALUE_PATTERN.test(parsed.pathname);
+    }
+
+    return Boolean(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
+export function normalizeLink(item) {
+  if (!item || typeof item !== "object" || Array.isArray(item)) {
+    return null;
+  }
+
+  const id = normalizeText(item.id);
+  const title = normalizeText(item.title);
+  const type = normalizeText(item.type).toLowerCase();
+
+  if (!id || !title || !SUPPORTED_LINK_TYPES.includes(type)) {
+    return null;
+  }
+
+  if (item.visible !== undefined) {
+    if (typeof item.visible !== "boolean" || !item.visible) {
+      return null;
+    }
+  }
+
+  const url = normalizeText(item.url);
+  const value = normalizeText(item.value);
+  const isPhone = type === "phone";
+  let normalizedUrl = "";
+  let normalizedValue = "";
+
+  if (isPhone) {
+    if (PHONE_VALUE_PATTERN.test(value)) {
+      normalizedValue = value;
+    }
+
+    if (isSafeUrl(url, ["tel:"])) {
+      normalizedUrl = url;
+    }
+
+    if (!normalizedValue && !normalizedUrl) {
+      return null;
+    }
+  } else {
+    if (!isSafeUrl(url, ["https:", "http:"])) {
+      return null;
+    }
+
+    normalizedUrl = url;
+  }
+
+  const normalized = {
+    id,
+    type,
+    title,
+    url: normalizedUrl,
+    visible: true,
+  };
+
+  if (normalizedValue) {
+    normalized.value = normalizedValue;
+  }
+
+  const icon = normalizeText(item.icon);
+
+  if (icon) {
+    normalized.icon = icon;
+  }
+
+  if (Number.isInteger(item.order)) {
+    normalized.order = item.order;
+  }
+
+  return normalized;
+}
+
+export function normalizeLinks(items) {
+  if (!Array.isArray(items)) {
+    return [];
+  }
+
+  const seenIds = new Set();
+  const normalized = [];
+
+  for (const item of items) {
+    const link = normalizeLink(item);
+
+    if (!link || seenIds.has(link.id)) {
+      continue;
+    }
+
+    seenIds.add(link.id);
+    normalized.push(link);
+  }
+
+  return normalized.sort((first, second) => {
+    const firstOrder = Number.isInteger(first.order) ? first.order : Number.POSITIVE_INFINITY;
+    const secondOrder = Number.isInteger(second.order) ? second.order : Number.POSITIVE_INFINITY;
+    return firstOrder - secondOrder;
+  });
+}
+
 const DEFAULT_LOGO_SRC = "assets/images/logo.png";
 const DEFAULT_LOGO_ALT = "شعار النشاط";
 
