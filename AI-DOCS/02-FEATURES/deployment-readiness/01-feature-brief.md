@@ -6,7 +6,7 @@
 - **Kind:** `platform`
 - **Parent Feature:** `None`
 - **Owner:** `Unassigned`
-- **Status:** `merge-ready`
+- **Status:** `merged`
 
 ## 2. Summary
 تجهيز المستودع والوثائق وفحوصات الجاهزية للنشر على Cloudflare Pages، مع الحفاظ على القالب قابلاً لإعادة الاستخدام لكل عميل عبر تغيير البيانات والأصول فقط.

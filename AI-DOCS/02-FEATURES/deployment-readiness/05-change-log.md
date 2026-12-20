@@ -1,5 +1,12 @@
 # Change Log — Deployment Readiness
 
+## 2026-12-20 — F-003 merge
+- Status: `merged`
+- Branch: `feature/F-003-deployment-readiness` → `main`
+- Merge: fast-forward merge into `main` at `bb7cbbb` (advanced from `b74c636`) after explicit user authorization.
+- Summary: دُمجت F-003 بالكامل في `main` بعد اكتمال DR-001..DR-003 وتحديث سجلات التسليم.
+- Evidence: post-merge JSON validity passed; banned/unsafe-pattern `rg` clean; static serve returned HTTP 200 for `/`, JSON, CSS, JS, logo, `README.md`, and `tests/smoke-manual.md`; `git status --short` shows only pre-existing untracked `QR-Business-PRD.md`.
+
 ## 2026-12-20 — DR-003 & F-003 feature gate
 - Status: `done` / Feature: `merge-ready`
 - Branch: `feature/F-003-deployment-readiness`

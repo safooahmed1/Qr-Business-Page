@@ -24,7 +24,7 @@
 |---|---|---|---|---|
 | F-001 | all TF checks + responsive/animation smoke | F-002 container readiness | No (static) | screenshots + command outputs |
 | F-002 | all DCR checks + JSON edit/invalid scenarios | F-001+F-002 render integration | No (static) | merged to `main` at `2b739a8`: DCR-001..006 verified; post-merge DOM/href/console evidence via Node DOM stub (no browser binary) |
-| F-003 | all DR checks + full smoke checklist | end-to-end local preview | No (static) | DR-001..DR-003 done; README/checklist/gitignore evidence; dry-run JSON valid, greps clean, static serve HTTP 200; browser manual + Cloudflare deploy are user-executed external checks |
+| F-003 | all DR checks + full smoke checklist | end-to-end local preview | No (static) | merged to `main` at `bb7cbbb`: DR-001..DR-003 done; README/checklist/gitignore evidence; dry-run JSON valid, greps clean, static serve HTTP 200; browser manual + Cloudflare deploy are user-executed external checks |
 
 ## 3. Project and Release Verification
 - Full smoke manual from `tests/smoke-manual.md`.
