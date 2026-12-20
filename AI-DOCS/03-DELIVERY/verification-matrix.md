@@ -9,7 +9,7 @@
 | TF-004 | REQ-DES-004,REQ-ACC-009 | AC-TF-002 | viewport 360/768/1440 | none | screenshots | Yes |
 | TF-005 | REQ-ANIM-001..005,REQ-ACC-010 | AC-TF-005 | reload observation | reduced-motion visual check | screen recording note | Yes |
 | TF-006 | REQ-PRES-003 | AC-TF-004 | favicon/logo load | none | screenshot | Yes |
-| DCR-001 | REQ-STACK-003,REQ-DATA-016,REQ-DATA-023 | AC-DCR-001 | console no errors | serve page | console output | Yes |
+| DCR-001 | REQ-STACK-003,REQ-STACK-011,REQ-DATA-016,REQ-DATA-023,REQ-ACC-001 | AC-DCR-001 (partial; full data load follows DCR-002..004) | `node --input-type=module --check`; DOM-stub bootstrap (0 console errors) | static serve HTTP 200; banned-pattern `rg` | command output (no browser binary available for real-browser console) | Yes |
 | DCR-002 | REQ-DATA-004..009,REQ-DES-009 | AC-DCR-001,AC-DCR-002 | `python3 -m json.tool data/*.json` | none | command output | Yes |
 | DCR-003 | REQ-DATA-017,REQ-DATA-019,REQ-DATA-020,REQ-ACC-004,REQ-ACC-005 | AC-DCR-002 | add/remove JSON object + reload | none | DOM count | Yes |
 | DCR-004 | REQ-DATA-005..007,REQ-PRES-004,REQ-ACC-003 | AC-DCR-001 | edit business.json + reload | none | screenshot | Yes |

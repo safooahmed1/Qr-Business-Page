@@ -8,7 +8,7 @@
 
 | Order | Task ID | Parent/Sub-feature | Workstream | Summary | Requirement IDs | Depends On | Owned Paths | Verification | Status | Branch | Commit Ref | Evidence |
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | DCR-001 | F-002 | WS-DCR-01 | إنشاء وحدات JS (`main.js`, `render.js`) وربط bootstrap بالصفحة | REQ-STACK-003,REQ-STACK-011,REQ-DATA-016,REQ-DATA-023,REQ-ACC-001 | TF-002 | `assets/js/main.js`, `assets/js/render.js`, `index.html` (script tag only) | static serve + console clean | `not-started` | `feature/F-002-dynamic-content-rendering` | — | — |
+| 1 | DCR-001 | F-002 | WS-DCR-01 | إنشاء وحدات JS (`main.js`, `render.js`) وربط bootstrap بالصفحة | REQ-STACK-003,REQ-STACK-011,REQ-DATA-016,REQ-DATA-023,REQ-ACC-001 | TF-002 | `assets/js/main.js`, `assets/js/render.js`, `index.html` (script tag only) | static serve + console clean | `done` | `feature/F-002-dynamic-content-rendering` | `feat(DCR-001): bootstrap vanilla js modules` | Added ES modules `assets/js/main.js` + `assets/js/render.js` (page element lookup helpers); `index.html` already had module script hook (no edit); `node --input-type=module --check` passed; DOM-stub bootstrap checks passed for `ready` and `loading→DOMContentLoaded` with 0 console errors; static server returned HTTP 200 `text/javascript` for both modules and 200 `text/html`; banned-pattern `rg` clean. Limitation: no browser binary was available, so real-browser console was not captured. |
 | 2 | DCR-002 | F-002 | WS-DCR-01 | إنشاء `business.json` و`links.json` demo schema (PRESS STORE demo) | REQ-STACK-004,REQ-DATA-002,REQ-DATA-004,REQ-DATA-005,REQ-DATA-006,REQ-DATA-007,REQ-DATA-008,REQ-DATA-009,REQ-DATA-024,REQ-DES-009,REQ-PRES-002,REQ-PRES-004,REQ-ACC-003 | DCR-001 | `data/business.json`, `data/links.json` | `python3 -m json.tool` | `not-started` | `feature/F-002-dynamic-content-rendering` | — | — |
 | 3 | DCR-003 | F-002 | WS-DCR-01 | تنفيذ render dinámico للبطاقات باستخدام دالة reusable + map | REQ-DATA-001,REQ-DATA-016,REQ-DATA-017,REQ-DATA-019,REQ-DATA-020,REQ-ANIM-006,REQ-ACC-004,REQ-ACC-005,REQ-ACC-006,REQ-ACC-010 | DCR-002,TF-005 | `assets/js/render.js`, `assets/js/main.js` | JSON add/remove demo | `not-started` | `feature/F-002-dynamic-content-rendering` | — | — |
 | 4 | DCR-004 | F-002 | WS-DCR-01 | تطبيق business profile (name/logo/theme) على DOM/CSS variables | REQ-DATA-005,REQ-DATA-006,REQ-DATA-007,REQ-PRES-004,REQ-ACC-003 | DCR-002,TF-003 | `assets/js/main.js`, `assets/js/render.js` | edit business.json + reload | `not-started` | `feature/F-002-dynamic-content-rendering` | — | — |
@@ -23,6 +23,6 @@
 
 ## Completion Summary
 
-- **Completed:** 0/6
-- **Next ready task:** `DCR-001` (after F-001 ready tasks/contracts)
-- **Feature status:** `planned`
+- **Completed:** 1/6
+- **Next ready task:** `DCR-002`
+- **Feature status:** `in-progress`

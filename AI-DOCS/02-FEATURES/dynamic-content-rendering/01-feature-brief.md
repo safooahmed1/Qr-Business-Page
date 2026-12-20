@@ -6,7 +6,7 @@
 - **Kind:** `business`
 - **Parent Feature:** `None`
 - **Owner:** `Unassigned`
-- **Status:** `planned`
+- **Status:** `in-progress`
 
 ## 2. Summary
 تنفيذ نظام قراءة بيانات العميل من JSON وتوليد بطاقات الروابط ديناميكياً باستخدام Vanilla JS، مع التحقق الآمن من البيانات وإخفاء العناصر غير الصالحة/المخفية.
