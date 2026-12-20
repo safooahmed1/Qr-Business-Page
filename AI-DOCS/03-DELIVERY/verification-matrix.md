@@ -12,7 +12,7 @@
 | DCR-001 | REQ-STACK-003,REQ-STACK-011,REQ-DATA-016,REQ-DATA-023,REQ-ACC-001 | AC-DCR-001 (partial; full data load follows DCR-002..004) | `node --input-type=module --check`; DOM-stub bootstrap (0 console errors) | static serve HTTP 200; banned-pattern `rg` | command output (no browser binary available for real-browser console) | Yes |
 | DCR-002 | REQ-DATA-004..009,REQ-DES-009 | AC-DCR-001,AC-DCR-002 | `python3 -m json.tool data/business.json && python3 -m json.tool data/links.json` | Node schema contract check; static serve JSON HTTP 200 | command output (2 demo links, valid schema) | Yes |
 | DCR-003 | REQ-DATA-001,REQ-DATA-016,REQ-DATA-017,REQ-DATA-019,REQ-DATA-020,REQ-ANIM-006,REQ-ACC-004..006,REQ-ACC-010 | AC-DCR-002 (render portion; validation follows DCR-005) | DOM-stub `renderLinks` 2→3→1→0; static server JSON add/remove 2→3→1 | loading/empty/fetch-error state checks; unsafe-pattern `rg` | command output (Node DOM stub; no browser binary) | Yes |
-| DCR-004 | REQ-DATA-005..007,REQ-PRES-004,REQ-ACC-003 | AC-DCR-001 | edit business.json + reload | none | screenshot | Yes |
+| DCR-004 | REQ-DATA-005..007,REQ-PRES-004,REQ-ACC-003 | AC-DCR-001 | edit business.json + reload; invalid color/logo fallback | DOM/CSS var assertions; static server integration | command output (Node DOM stub; no browser binary) | Yes |
 | DCR-005 | REQ-DATA-026..030,REQ-ACC-008 | AC-DCR-004 | invalid fixture | `rg` for unsafe patterns | DOM/console evidence | Yes |
 | DCR-006 | REQ-DATA-010..015,REQ-PRES-006,REQ-ACC-007 | AC-DCR-003,AC-DCR-005 | href/rel/target inspection + click | none | manual click notes | Yes |
 | DR-001 | REQ-REPO-003,REQ-REPO-005 | AC-DR-001 | `git status --short` | none | status output | Yes |

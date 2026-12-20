@@ -1,42 +1,75 @@
-import { getPageElements, hasRequiredElements, renderLinks } from "./render.js";
+import {
+  applyBusinessProfile,
+  getPageElements,
+  hasRequiredElements,
+  renderLinks,
+} from "./render.js";
 
-const LINKS_DATA_URL = "data/links.json";
+const DATA_URLS = Object.freeze({
+  business: "data/business.json",
+  links: "data/links.json",
+});
 
 const STATUS_MESSAGES = Object.freeze({
   loading: "جارٍ تحميل الروابط...",
   empty: "لا توجد روابط متاحة حالياً.",
-  error: "تعذر تحميل الروابط. حاول مرة أخرى لاحقاً.",
+  businessError: "تعذر تحميل بيانات النشاط.",
+  linksError: "تعذر تحميل الروابط. حاول مرة أخرى لاحقاً.",
 });
 
-async function loadLinks(elements) {
+async function fetchJson(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}: ${url}`);
+  }
+
+  return response.json();
+}
+
+async function loadPage(elements) {
   elements.pageStatus.textContent = STATUS_MESSAGES.loading;
 
-  try {
-    const response = await fetch(LINKS_DATA_URL);
+  const [businessResult, linksResult] = await Promise.allSettled([
+    fetchJson(DATA_URLS.business),
+    fetchJson(DATA_URLS.links),
+  ]);
 
-    if (!response.ok) {
-      throw new Error(`Links request failed with status ${response.status}`);
-    }
-
-    const links = await response.json();
-
-    if (!Array.isArray(links)) {
-      throw new Error("Links data must be an array");
-    }
-
-    if (links.length === 0) {
-      renderLinks([], elements.linksContainer);
-      elements.pageStatus.textContent = STATUS_MESSAGES.empty;
-      return;
-    }
-
-    renderLinks(links, elements.linksContainer);
-    elements.pageStatus.textContent = "";
-  } catch (error) {
-    console.error("QR Business Page: failed to load links.", error);
-    renderLinks([], elements.linksContainer);
-    elements.pageStatus.textContent = STATUS_MESSAGES.error;
+  if (businessResult.status === "fulfilled") {
+    applyBusinessProfile(businessResult.value, elements);
+  } else {
+    console.error("QR Business Page: failed to load business profile.", businessResult.reason);
+    applyBusinessProfile(null, elements);
   }
+
+  if (linksResult.status === "rejected") {
+    console.error("QR Business Page: failed to load links.", linksResult.reason);
+    renderLinks([], elements.linksContainer);
+    elements.pageStatus.textContent = STATUS_MESSAGES.linksError;
+    return;
+  }
+
+  const links = linksResult.value;
+
+  if (!Array.isArray(links)) {
+    console.error("QR Business Page: links data must be an array.");
+    renderLinks([], elements.linksContainer);
+    elements.pageStatus.textContent = STATUS_MESSAGES.linksError;
+    return;
+  }
+
+  if (links.length === 0) {
+    renderLinks([], elements.linksContainer);
+    elements.pageStatus.textContent =
+      businessResult.status === "rejected"
+        ? STATUS_MESSAGES.businessError
+        : STATUS_MESSAGES.empty;
+    return;
+  }
+
+  renderLinks(links, elements.linksContainer);
+  elements.pageStatus.textContent =
+    businessResult.status === "rejected" ? STATUS_MESSAGES.businessError : "";
 }
 
 function initPage() {
@@ -47,7 +80,7 @@ function initPage() {
     return;
   }
 
-  loadLinks(elements);
+  loadPage(elements);
 }
 
 if (document.readyState === "loading") {

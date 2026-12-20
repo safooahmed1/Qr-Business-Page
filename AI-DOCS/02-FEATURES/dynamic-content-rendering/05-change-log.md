@@ -1,5 +1,12 @@
 # Change Log — Dynamic Content Rendering
 
+## 2026-12-20 — DCR-004
+- Status: `done`
+- Branch: `feature/F-002-dynamic-content-rendering`
+- Commit: `feat(DCR-004): apply business profile to page theme` (hash recorded in build log/report)
+- Summary: أُضيفت `applyBusinessProfile` في `render.js` لتطبيق اسم النشاط والوصف والشعار (`src`/`alt`) عبر DOM APIs وتطبيق ألوان الثيم على متغيرات CSS (`--color-primary`, `--color-bg`, `--color-text`) مع تحقق ألوان عبر `CSS.supports` وقيم fallback من العقد ومسار شعار نسبي آمن. `main.js` يجلب `business.json` بالتوازي مع `links.json` ويطبق fallback آمن عند الفشل.
+- Evidence: `node --input-type=module --check` نجح؛ فحص DOM-stub لتطبيق الملف وحالات اللون/الشعار غير الصالحة نجح؛ تكامل static server مع تعديل `business.json` صالح أظهر الاسم/الوصف/الشعار/الألوان الجديدة؛ تعديل غير صالح (ألوان غير صالحة و`javascript:` logo) استخدم القيم الافتراضية وبقيت الصفحة والبطاقات تعمل؛ استُعيد `business.json` دون تغيير؛ `rg` للأنماط الممنوعة بلا نتائج. القيد: لا يوجد متصفح في البيئة، لذا التحقق استخدم Node DOM stub.
+
 ## 2026-12-20 — DCR-003
 - Status: `done`
 - Branch: `feature/F-002-dynamic-content-rendering`
