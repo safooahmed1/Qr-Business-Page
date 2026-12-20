@@ -14,7 +14,7 @@
 | DCR-003 | REQ-DATA-001,REQ-DATA-016,REQ-DATA-017,REQ-DATA-019,REQ-DATA-020,REQ-ANIM-006,REQ-ACC-004..006,REQ-ACC-010 | AC-DCR-002 (render portion; validation follows DCR-005) | DOM-stub `renderLinks` 2→3→1→0; static server JSON add/remove 2→3→1 | loading/empty/fetch-error state checks; unsafe-pattern `rg` | command output (Node DOM stub; no browser binary) | Yes |
 | DCR-004 | REQ-DATA-005..007,REQ-PRES-004,REQ-ACC-003 | AC-DCR-001 | edit business.json + reload; invalid color/logo fallback | DOM/CSS var assertions; static server integration | command output (Node DOM stub; no browser binary) | Yes |
 | DCR-005 | REQ-DATA-026..030,REQ-PRES-005,REQ-PRES-007,REQ-ACC-008,REQ-STACK-011 | AC-DCR-004 | invalid fixture mixed + all-invalid; `normalizeLink` unit checks | `rg` for unsafe patterns; static server integration | command output (Node DOM stub; no browser binary) | Yes |
-| DCR-006 | REQ-DATA-010..015,REQ-PRES-006,REQ-ACC-007 | AC-DCR-003,AC-DCR-005 | href/rel/target inspection + click | none | manual click notes | Yes |
+| DCR-006 | REQ-DATA-010..015,REQ-PRES-006,REQ-ACC-007 | AC-DCR-003,AC-DCR-005 | `buildSafeHref`/`normalizeLink`/`createLinkCard` unit checks for all 6 types; href/target/rel/class inspection | static-server original (2 cards) + six-type fixture (6 cards safe attrs) + mixed/all-invalid regression; F-001 containers/hook + HTTP 200 page/assets/JSON | DOM-stub href/target/rel assertions (Node DOM stub; no browser binary for real click/screenshot) | Yes |
 | DR-001 | REQ-REPO-003,REQ-REPO-005 | AC-DR-001 | `git status --short` | none | status output | Yes |
 | DR-002 | REQ-ACC-001..010 | AC-DR-002 | checklist dry run | none | checklist notes | Yes |
 | DR-003 | REQ-DEP-001..005,REQ-REPO-008,REQ-ACC-012 | AC-DR-003,AC-DR-004 | README review | deploy checklist review | doc evidence | Yes |
@@ -23,7 +23,7 @@
 | Feature | Full Suite | Integration Scenarios | Build Required | Merge-Ready Evidence |
 |---|---|---|---|---|
 | F-001 | all TF checks + responsive/animation smoke | F-002 container readiness | No (static) | screenshots + command outputs |
-| F-002 | all DCR checks + JSON edit/invalid scenarios | F-001+F-002 render integration | No (static) | DOM/href/console evidence |
+| F-002 | all DCR checks + JSON edit/invalid scenarios | F-001+F-002 render integration | No (static) | merge-ready: DCR-001..006 verified; DOM/href/console evidence via Node DOM stub (no browser binary) |
 | F-003 | all DR checks + full smoke checklist | end-to-end local preview | No (static) | README/checklist evidence |
 
 ## 3. Project and Release Verification

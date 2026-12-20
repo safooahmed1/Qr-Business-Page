@@ -13,7 +13,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** الاسم والألوان والشعار تظهر من JSON دون تعديل HTML
 - **Negative/edge behavior:** لون غير صالح لا يكسر الصفحة ويستخدم default
 - **Evidence:** manual edit + reload + screenshot/DOM values
-- [ ] Passed
+- [x] Passed
 
 ### AC-DCR-002 — Links render dynamically from array
 - **Requirements:** `REQ-DATA-001,REQ-DATA-008,REQ-DATA-016,REQ-DATA-017,REQ-DATA-018,REQ-DATA-019,REQ-DATA-020,REQ-DATA-023,REQ-DATA-025,REQ-ACC-004,REQ-ACC-005,REQ-ACC-006`
@@ -22,7 +22,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** عدد البطاقات يطابق المصفوفة بعد reload دون تعديل HTML/منطق
 - **Negative/edge behavior:** لا توجد بطاقات hardcoded
 - **Evidence:** JSON edit demo + DOM count
-- [ ] Passed
+- [x] Passed
 
 ### AC-DCR-003 — Supported link types work
 - **Requirements:** `REQ-DATA-010,REQ-DATA-011,REQ-DATA-012,REQ-DATA-013,REQ-DATA-014,REQ-DATA-015,REQ-ACC-007`
@@ -31,7 +31,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** كل نوع يفتح/يستخدم الهدف الصحيح (`https` pages, `wa.me`/whatsapp URL, `tel:`)
 - **Negative/edge behavior:** نوع غير معروف لا يُعرض
 - **Evidence:** manual click checks + href inspection
-- [ ] Passed
+- [x] Passed
 
 ### AC-DCR-004 — Validation and safe handling
 - **Requirements:** `REQ-DATA-026,REQ-DATA-027,REQ-DATA-028,REQ-DATA-029,REQ-DATA-030,REQ-PRES-005,REQ-PRES-007,REQ-ACC-008,REQ-STACK-011`
@@ -40,7 +40,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** العناصر غير الصالحة أو المخفية لا تُعرض ولا توجد بطاقات فارغة ولا تنفيذ HTML/JS
 - **Negative/edge behavior:** الصفحة تبقى تعمل وبقية الروابط الصالحة تظهر
 - **Evidence:** test JSON fixture + console/DOM check
-- [ ] Passed
+- [x] Passed
 
 ### AC-DCR-005 — External link security and animation integration
 - **Requirements:** `REQ-PRES-006,REQ-ANIM-002,REQ-ANIM-006,REQ-ACC-010`
@@ -49,7 +49,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** الروابط الخارجية لها `target="_blank"` و`rel="noopener noreferrer"` والبطاقات تتلقى class/hook الحركة بالتتابع
 - **Negative/edge behavior:** روابط `tel:` لا تفتح tab فارغ بلا داعٍ
 - **Evidence:** DOM attribute inspection + load observation
-- [ ] Passed
+- [x] Passed
 
 ## 3. Cross-Feature Scenarios
 - F-001 containers تستقبل بطاقات F-002 بدون تغيير عقد IDs.

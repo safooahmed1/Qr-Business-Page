@@ -1,5 +1,12 @@
 # Change Log — Dynamic Content Rendering
 
+## 2026-12-20 — DCR-006
+- Status: `done`
+- Branch: `feature/F-002-dynamic-content-rendering`
+- Commit: `feat(DCR-006): support all link types with safe urls` (hash recorded in build log/report)
+- Summary: أُضيفت `buildSafeHref` في `render.js` لبناء `href` آمن للأنواع الستة (`website`, `instagram`, `instapay`, `google_maps`, و`whatsapp` عبر URL أو رقم -> `https://wa.me/<digits>`، و`phone` عبر `value` أو `tel:` -> `tel:`)، مع تطبيع WhatsApp في `normalizeLink`. `createLinkCard` يضبط `href` الآمن ويضيف `target="_blank"` و`rel="noopener noreferrer"` للروابط الخارجية `http/https` فقط، بينما روابط `tel:` لا تحصل على سمات تبويب، وتبقى البطاقات بـ `.link-card.reveal-card`.
+- Evidence: `node --input-type=module --check` نجح؛ فحص وحدة لكل الأنواع الستة وattrs/classes ورفض غير الصالح/غير المعروف نجح؛ static server مع fixture الأصلي عرض بطاقتين بسمات آمنة؛ fixture الأنواع الستة عرض 6 بطاقات بـ `href`/`target`/`rel` المتوقعة (الهاتف بلا `target`/`rel`)؛ fixture المختلط غير الصالح عرض 3 بطاقات صالحة مع تحذير و0 أخطاء؛ fixture كله غير صالح عرض الحالة الفارغة؛ استُعيد `links.json` دون تغيير؛ `rg` للأنماط الممنوعة بلا نتائج؛ حاويات/script hook الخاصة بـ F-001 سليمة وHTTP 200 للصفحة والأصول وJSON. القيد: لا يوجد متصفح في البيئة، لذا التحقق استخدم Node DOM stub (بلا click/screenshot حقيقي). Feature status: `merge-ready` بعد نجاح فحص الميزة الكامل واكتمال DCR-001..DCR-006.
+
 ## 2026-12-20 — DCR-005
 - Status: `done`
 - Branch: `feature/F-002-dynamic-content-rendering`

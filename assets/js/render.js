@@ -58,6 +58,44 @@ export function isSafeUrl(value, allowedProtocols = SAFE_URL_PROTOCOLS) {
   }
 }
 
+export function buildSafeHref(item) {
+  if (!item || typeof item !== "object" || Array.isArray(item)) {
+    return "";
+  }
+
+  const type = normalizeText(item.type).toLowerCase();
+  const url = normalizeText(item.url);
+  const value = normalizeText(item.value);
+
+  if (!SUPPORTED_LINK_TYPES.includes(type)) {
+    return "";
+  }
+
+  if (type === "phone") {
+    if (PHONE_VALUE_PATTERN.test(value)) {
+      return `tel:${value}`;
+    }
+
+    return isSafeUrl(url, ["tel:"]) ? url : "";
+  }
+
+  if (type === "whatsapp") {
+    if (isSafeUrl(url, ["https:", "http:"])) {
+      return url;
+    }
+
+    const number = PHONE_VALUE_PATTERN.test(url)
+      ? url
+      : PHONE_VALUE_PATTERN.test(value)
+        ? value
+        : "";
+
+    return number ? `https://wa.me/${number.replace(/^\+/, "")}` : "";
+  }
+
+  return isSafeUrl(url, ["https:", "http:"]) ? url : "";
+}
+
 export function normalizeLink(item) {
   if (!item || typeof item !== "object" || Array.isArray(item)) {
     return null;
@@ -80,6 +118,7 @@ export function normalizeLink(item) {
   const url = normalizeText(item.url);
   const value = normalizeText(item.value);
   const isPhone = type === "phone";
+  const isWhatsApp = type === "whatsapp";
   let normalizedUrl = "";
   let normalizedValue = "";
 
@@ -94,6 +133,22 @@ export function normalizeLink(item) {
 
     if (!normalizedValue && !normalizedUrl) {
       return null;
+    }
+  } else if (isWhatsApp) {
+    if (isSafeUrl(url, ["https:", "http:"])) {
+      normalizedUrl = url;
+    } else {
+      const number = PHONE_VALUE_PATTERN.test(url)
+        ? url
+        : PHONE_VALUE_PATTERN.test(value)
+          ? value
+          : "";
+
+      if (!number) {
+        return null;
+      }
+
+      normalizedUrl = `https://wa.me/${number.replace(/^\+/, "")}`;
     }
   } else {
     if (!isSafeUrl(url, ["https:", "http:"])) {
@@ -249,6 +304,17 @@ export function createLinkCard(item) {
   card.className = "link-card reveal-card";
   card.dataset.linkId = item.id;
   card.dataset.linkType = item.type;
+
+  const href = buildSafeHref(item);
+
+  if (href) {
+    card.setAttribute("href", href);
+
+    if (isSafeUrl(href, ["https:", "http:"])) {
+      card.setAttribute("target", "_blank");
+      card.setAttribute("rel", "noopener noreferrer");
+    }
+  }
 
   const icon = document.createElement("span");
   icon.className = "link-icon";
